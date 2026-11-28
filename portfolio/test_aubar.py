@@ -110,6 +110,23 @@ class ProviderTests(SimpleTestCase):
             answer('Hola', [], 'es')
         open_url.assert_not_called()
 
+    @patch('portfolio.aubar_service.urlopen')
+    @patch('portfolio.aubar_service.cached_context', return_value='{}')
+    def test_follow_up_keeps_the_delivered_greeting_and_previous_question(self, context, open_url):
+        open_url.return_value.__enter__.return_value.read.return_value = json.dumps(
+            {'choices': [{'message': {'content': 'Usa Angular.'}}]}).encode()
+        history = [
+            {'role': 'user', 'content': '/aubar'},
+            {'role': 'assistant', 'content': 'Hola, soy Aubar.'},
+            {'role': 'user', 'content': 'Contame del proyecto del clima'},
+            {'role': 'assistant', 'content': 'Es una app del clima.'},
+        ]
+        self.assertEqual(answer('¿Qué framework usa?', history, 'es'), 'Usa Angular.')
+        payload = json.loads(open_url.call_args.args[0].data)
+        self.assertEqual(payload['messages'][2:-1], history)
+        self.assertEqual(payload['messages'][-1]['content'], '¿Qué framework usa?')
+        self.assertIn('do not repeat your name', payload['messages'][0]['content'])
+
     @patch('portfolio.aubar_service.cached_context', return_value='{}')
     @patch('portfolio.aubar_service.urlopen')
     def test_provider_quota_and_invalid_output_are_safe(self, open_url, context):

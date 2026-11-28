@@ -76,7 +76,7 @@ PROJECTS = (
             'backend, APIs, autenticación y funcionalidades asistidas por '
             'inteligencia artificial.'
         ),
-        'project_type': 'Proyecto en equipo',
+        'project_type': 'Proyecto en equipo · IA',
         'image_url': '/assets/pintaebook.png',
         'image_alt': (
             'Página de inicio de PintaEbook con su presentación y navegación'

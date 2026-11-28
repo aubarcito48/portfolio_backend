@@ -10,13 +10,16 @@ PROJECT = {
     'slug': 'aubar-bot',
     'summary': 'Asistente de escritorio con ESP32, avatar animado, control por voz e inteligencia artificial.',
     'description': (
-        'Asistente de escritorio con ESP32-S3, avatar animado y control por voz. '
-        'Desarrollado en C++ y Python, integra conversaciones con IA mediante Groq, '
-        'respuestas habladas con Dora y reproducción de videos de YouTube.'
+        'Asistente de escritorio con ESP32-S3 y avatar animado. '
+        'Reconoce la voz localmente con Whisper small, conversa con IA mediante Groq '
+        'y responde con la voz Onyx de Kokoro. Consulta mi portfolio para responder '
+        'sobre mi perfil y proyectos, se conecta a WhatsApp para enviar mensajes '
+        'por pedido y notificarme de mensajes nuevos, y permite buscar y reproducir '
+        'videos de YouTube.'
     ),
     'project_type': 'Proyecto personal · Hardware e IA',
-    'image_url': 'https://raw.githubusercontent.com/aubarcito48/aubar-bot/e8454ea277a1cf00a5168490accfc7d2c6310462/docs/images/kirby-ojos-semicerrados-ilustracion.png',
-    'image_alt': 'Avatar de Aubar Bot en una pantalla Waveshare ESP32-S3',
+    'image_url': '/assets/aubar-retrato-esp32.jpg?v=1',
+    'image_alt': 'Retrato animado de Nahuel en la pantalla Waveshare ESP32-S3 de Aubar Bot',
     'demo_url': '',
     'demo_label': 'Ver demo',
     'repository_url': 'https://github.com/aubarcito48/aubar-bot',
@@ -28,8 +31,10 @@ NEW_TECHNOLOGIES = {
     'C++': 'https://isocpp.org/',
     'Arduino': 'https://docs.arduino.cc/',
     'ESP32': 'https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/index.html',
+    'AI': 'https://www.ibm.com/think/topics/artificial-intelligence',
+    'Machine Learning': 'https://www.ibm.com/think/topics/machine-learning',
 }
-TECHNOLOGIES = ('Python', 'C++', 'Arduino', 'ESP32')
+TECHNOLOGIES = ('Python', 'C++', 'Arduino', 'ESP32', 'AI', 'Machine Learning')
 
 
 def load_project(publish=False):
@@ -45,7 +50,8 @@ def load_project(publish=False):
             if not technology.is_published:
                 raise CommandError(f'Technology is unpublished: {name}. Refusing to change it.')
         elif name in NEW_TECHNOLOGIES:
-            technology = Tecnologia(name=name, category='Sistemas embebidos',
+            category = 'Inteligencia artificial' if name in ('AI', 'Machine Learning') else 'Sistemas embebidos'
+            technology = Tecnologia(name=name, category=category,
                 url=NEW_TECHNOLOGIES[name], order=next_order, is_published=True)
             technology.save()
             next_order += 1

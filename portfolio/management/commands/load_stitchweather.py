@@ -12,9 +12,10 @@ PROJECT = {
     'description': (
         'Aplicación del clima con búsqueda de ciudades, geolocalización y pronóstico. '
         'Integra OpenWeather y recomendaciones con IA mediante Groq, con interfaz '
-        'en español e inglés. Desarrollada con Angular, Tailwind CSS, Python y Django.'
+        'en español e inglés. Incluye IsaBot, un avatar animado que reproduce '
+        'con voz sintetizada mediante Piper las recomendaciones generadas por Groq.'
     ),
-    'project_type': 'Proyecto personal',
+    'project_type': 'Proyecto personal · API e IA',
     'image_url': 'https://app-clima-ecru.vercel.app/app-clima.png',
     'image_alt': 'StitchWeather con el clima de Córdoba y recomendaciones generadas con inteligencia artificial',
     'demo_url': 'https://app-clima-ecru.vercel.app/',
@@ -23,7 +24,7 @@ PROJECT = {
     'repository_label': 'Backend',
     'order': 2,
 }
-TECHNOLOGIES = ('Angular', 'Tailwind CSS', 'Python', 'Django', 'REST APIs')
+TECHNOLOGIES = ('Angular', 'Tailwind CSS', 'Python', 'Django', 'REST APIs', 'AI', 'Machine Learning')
 FRONTEND = 'https://github.com/aubarcito48/app-clima'
 
 

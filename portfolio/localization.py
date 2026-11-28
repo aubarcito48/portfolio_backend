@@ -5,6 +5,12 @@ original value; URLs, slugs, dates, identifiers and publication are never transl
 """
 
 ENGLISH = {
+    'Asistente de escritorio con ESP32-S3 y avatar animado. Reconoce la voz localmente con Whisper small, conversa con IA mediante Groq y responde con la voz Onyx de Kokoro. Consulta mi portfolio para responder sobre mi perfil y proyectos, se conecta a WhatsApp para enviar mensajes por pedido y notificarme de mensajes nuevos, y permite buscar y reproducir videos de YouTube.':
+        'Desktop assistant with ESP32-S3 and an animated avatar. It recognizes speech locally with Whisper small, converses with AI through Groq and responds using Kokoro’s Onyx voice. It consults my portfolio to answer questions about my profile and projects, connects to WhatsApp to send messages on request and notify me of new messages, and can search for and play YouTube videos.',
+    'Aplicación del clima con búsqueda de ciudades, geolocalización y pronóstico. Integra OpenWeather y recomendaciones con IA mediante Groq, con interfaz en español e inglés. Incluye IsaBot, un avatar animado que reproduce con voz sintetizada mediante Piper las recomendaciones generadas por Groq.':
+        'Weather application with city search, geolocation and forecasts. It integrates OpenWeather and AI recommendations through Groq, with a Spanish and English interface. It includes IsaBot, an animated avatar that reads Groq-generated recommendations using Piper speech synthesis.',
+    'Retrato animado de Nahuel en la pantalla Waveshare ESP32-S3 de Aubar Bot':
+        'Animated portrait of Nahuel on Aubar Bot’s Waveshare ESP32-S3 display',
     'Asistente de escritorio con ESP32-S3, avatar animado y control por voz. Desarrollado en C++ y Python, integra conversaciones con IA mediante Groq, respuestas habladas con Dora y reproducción de videos de YouTube.':
         'Desktop assistant with ESP32-S3, an animated avatar, and voice control. Built with C++ and Python, it integrates AI conversations through Groq, spoken responses with Dora, and YouTube video playback.',
     'Me gusta crear aplicaciones web y encontrar soluciones a problemas técnicos. En mis proyectos combino frontend y backend, integro APIs e inteligencia artificial, desarrollo chatbots para WhatsApp con la API de Meta y conecto formularios con servicios de correo. También exploro soluciones IoT con ESP32 y cuento con experiencia en WordPress y soporte técnico informático.':
@@ -59,6 +65,8 @@ ENGLISH = {
     'Bases de datos y herramientas': 'Databases and tools',
     'Calidad de software': 'Software quality',
     'Proyecto en equipo': 'Team project',
+    'Proyecto en equipo · IA': 'Team project · AI',
+    'Proyecto personal · API e IA': 'Personal project · API and AI',
     'Pasantía · Proyecto en equipo': 'Internship · Team project',
     'Plataforma de libros y ebooks desarrollada por el equipo ISPC / ProCoders.':
         'Book and ebook platform developed by the ISPC / ProCoders team.',

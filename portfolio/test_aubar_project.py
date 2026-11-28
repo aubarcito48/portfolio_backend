@@ -20,7 +20,8 @@ class AubarProjectTests(TestCase):
             self.assertFalse(created)
             self.assertEqual(repeated.pk, project.pk)
             self.assertEqual(list(Proyecto.objects.exclude(pk=project.pk).values()), self.original_projects)
-            self.assertEqual(set(project.technologies.values_list('name', flat=True)), {'Python', 'C++', 'Arduino', 'ESP32'})
+            self.assertEqual(set(project.technologies.values_list('name', flat=True)),
+                             {'Python', 'C++', 'Arduino', 'ESP32', 'AI', 'Machine Learning'})
             self.assertEqual(project.repository_url, 'https://github.com/aubarcito48/aubar-bot')
             self.assertEqual(project.demo_url, '')
 
