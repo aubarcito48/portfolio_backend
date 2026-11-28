@@ -737,3 +737,115 @@ El contrato de datos de referencia está en `cv-proyecto/src/app/shared/data/`:
 La API de perfil, tecnologías y formación usa nombres JSON camelCase para las
 fechas y conserva las estructuras públicas de las secciones del frontend. En
 TK04–TK07 no se modificó el frontend.
+
+
+## Ejecutar con Docker
+
+La imagen incluye Python 3.14.3, Django, Gunicorn y los est?ticos del Admin
+recolectados para WhiteNoise. Se ejecuta como usuario sin privilegios. No hace
+falta instalar Python o PostgreSQL en el equipo si us?s el Compose local.
+Necesit?s Docker Desktop con contenedores Linux o Docker Engine en Linux.
+
+### Preparar una pr?ctica local con PostgreSQL
+
+Desde la ra?z de este repositorio:
+
+```powershell
+docker build -t portfolio-backend:local .
+Copy-Item .env.docker.example .env.docker
+docker run --rm --entrypoint python portfolio-backend:local -c "import secrets; print(secrets.token_urlsafe(64))"
+```
+
+Copi? el ejemplo solo la primera vez; conserv? tu archivo privado si ya existe.
+Peg? el secreto generado en `DJANGO_SECRET_KEY`. Gener? otro valor para
+`POSTGRES_PASSWORD`. No compartas `.env.docker` ni esos valores. El ejemplo usa
+una base nueva llamada `portfolio_docker`, separada de tus bases existentes.
+
+```powershell
+docker compose --env-file .env.docker up --build -d --wait
+```
+
+El Compose crea PostgreSQL 18, espera su healthcheck, ejecuta las migraciones
+existentes en el servicio temporal `migrate` y despu?s inicia Gunicorn. La base
+no publica ning?n puerto del equipo. Los datos se guardan en un volumen montado
+en `/var/lib/postgresql`, la ruta correspondiente a PostgreSQL 18.
+Este Compose fija el destino de Django a su servicio `db` y al esquema `public`;
+no conecta a Supabase ni toma `.env` o `.env.supabase` locales.
+
+Abr? `http://localhost:8001/health/`; el control comprueba tambi?n PostgreSQL.
+El Admin est? en `http://localhost:8001/admin/`. El frontend se levanta desde
+su propio repositorio en `http://localhost:8081`.
+
+La base empieza vac?a. Para una pr?ctica con el contenido inicial del proyecto,
+ejecut? lo siguiente **solo en esta base nueva**:
+
+```powershell
+docker compose --env-file .env.docker exec backend python manage.py load_portfolio_data
+```
+
+Ese comando actualiza contenido existente: no lo ejecutes contra una base publicada
+para probar Docker. Las cargas adicionales, el perfil y los proyectos se administran
+con las herramientas existentes del proyecto. Para crear un administrador local:
+
+```powershell
+docker compose --env-file .env.docker exec backend python manage.py createsuperuser
+```
+
+Las credenciales se ingresan interactivamente. El chat Aubar requiere
+`GROQ_API_KEY`; el formulario de contacto requiere su configuraci?n de Resend.
+WhatsApp permanece deshabilitado en el ejemplo. Consultar el portfolio no necesita
+enviar correos ni mensajes, y la prueba Docker no los env?a.
+
+### Imagen independiente y PostgreSQL externo
+
+Pod?s usar el mismo Dockerfile sin Compose:
+
+```powershell
+docker run -d --name portfolio-api --env-file .env.docker -p 127.0.0.1:8001:8000 portfolio-backend:local
+```
+
+Antes, configur? `POSTGRES_HOST`, `POSTGRES_PORT`, base, usuario, contrase?a,
+`POSTGRES_SSLMODE` y `POSTGRES_SCHEMA` para el destino elegido. `db` es el nombre
+interno del Compose y no sirve al ejecutar la imagen fuera de su red. Para PostgreSQL
+del equipo anfitri?n, Docker Desktop ofrece `host.docker.internal`; en Linux
+requiere la correspondiente configuraci?n de red del host.
+
+Las migraciones **no se ejecutan autom?ticamente al arrancar la imagen independiente**.
+Prepar? el esquema y aplic? las migraciones de forma expl?cita en el destino
+que corresponda antes de servir contenido. El build solo recolecta est?ticos con
+valores descartables y no necesita conectarse a ninguna base.
+
+Para una base remota us? SSL (`require` o `verify-full` con CA montada y
+`POSTGRES_SSLROOTCERT`). Un esquema diferente de `public` debe existir antes de
+migrar y pertenecer al usuario autorizado. Si us?s un pooler con ese esquema,
+eleg? uno de sesi?n: el contenedor configura `search_path` al conectar.
+Estos settings usan variables de ejecuci?n y no requieren montar `.env.supabase`.
+
+### CORS, Admin y futuro HTTPS
+
+El ejemplo permite frontend HTTP local en 8081 y Admin en 8001. Las cookies
+seguras y la confianza en cabeceras del proxy se configuran expl?citamente:
+
+- `DJANGO_CORS_ALLOWED_ORIGINS`: origen exacto del frontend.
+- `DJANGO_CSRF_TRUSTED_ORIGINS`: origen exacto del Admin.
+- `DJANGO_COOKIE_SECURE=True`: activar con HTTPS en el futuro servidor.
+- `DJANGO_TRUST_PROXY_HTTPS=True`: activar solo si el proxy controla `X-Forwarded-Proto`.
+- `DJANGO_SECURE_SSL_REDIRECT=True`: activar despu?s de configurar ese proxy y HTTPS.
+
+`/health/` queda exento de redirecci?n para el control interno. El puerto local
+est? publicado solo en loopback. Para un servidor real se configuran el proxy,
+los dominios, TLS y los secretos del alojamiento. Conserv? `DJANGO_DEBUG=False`.
+
+### Inspeccionar y detener
+
+```powershell
+docker compose --env-file .env.docker ps -a
+docker compose --env-file .env.docker logs backend
+docker compose --env-file .env.docker down
+```
+
+`migrate` queda finalizado con c?digo 0: es una tarea de preparaci?n, no un servidor.
+`down` conserva el volumen y el contenido para el siguiente arranque. La opci?n
+`down -v` elimina la base local, por eso no forma parte de los comandos normales.
+Cambiar la contrase?a del archivo no cambia una contrase?a ya inicializada en
+el volumen; actualizala expl?citamente en PostgreSQL si necesit?s rotarla.
