@@ -1,5 +1,10 @@
 # Curriculum Vitae · Enlace dinámico
 
+Actualización del 11 de diciembre de 2026: URLs de español e inglés reemplazadas
+por las nuevas proporcionadas por el propietario en local y Supabase `public`.
+Se respaldaron los enlaces antes de editar y se verificó que solo cambiaran
+las dos URLs, conservando identificadores, etiquetas, orden y publicación.
+
 Actualización del 29 de octubre de 2026: el propietario proporcionó nuevas URLs
 para ambas versiones del CV. Se actualizaron los registros existentes en local y
 Supabase `public`, conservando sus identificadores, etiquetas, orden y publicación.
@@ -12,9 +17,9 @@ Drive en una pestaña nueva. Al cambiar el idioma se traducen las etiquetas,
 pero ambas versiones permanecen disponibles.
 
 - Español: tipo `cv`, URL
-  `https://drive.google.com/file/d/1Oy3AnWPr2F6JOtoWTRjgQh4jsKfWaBNm/view?usp=sharing`.
+  `https://drive.google.com/file/d/1PypSSKgDMbwEEzLEzH1Ky1OsGFRmRrKZ/view?usp=sharing`.
 - Inglés: tipo `cv_en`, etiqueta de administración `Curriculum Vitae (English)`,
-  URL `https://drive.google.com/file/d/1KtHtqDxkDJo-1u0IvB1__EvKIzHVTvMY/view?usp=sharing`.
+  URL `https://drive.google.com/file/d/1oLmfzMSArz7XT56dmEDJcQz_TXeHvYDs/view?usp=sharing`.
 
 Ambos registros están publicados en PostgreSQL local y Supabase `public`.
 El esquema privado permanece sin cambios. Para actualizar cualquiera de
